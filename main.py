@@ -1,7 +1,12 @@
 import sys
 import requests
+import os
+from dotenv import load_dotenv
 from PyQt5.QtWidgets import (QApplication,QWidget,QLabel,QLineEdit,QPushButton,QVBoxLayout)
 from PyQt5.QtCore import Qt
+
+load_dotenv(override=True)
+
 class WeatherApp(QWidget):
     def __init__(self):
         super().__init__()
@@ -65,7 +70,9 @@ class WeatherApp(QWidget):
         """)
         self.get_weather_button.clicked.connect(self.get_weather)
     def get_weather(self):
-        api_key="d6b31774e591bdc088613225d45d98e5"
+        api_key=os.getenv("WEATHER_API_KEY")
+        print("key loaded:",bool(api_key))
+        print("key length:",len(api_key.strip()) if api_key else 0)
         city=self.city_input.text()
         url=f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}"
         try:
